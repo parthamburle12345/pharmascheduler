@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-5xl mx-auto">
+
+    <div class="mb-4">
+        <a href="{% url 'current' %}" class="text-blue-500 hover:text-blue-700">&larr; Back to Schedules</a>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div
+        class="mb-4 p-4 rounded-lg {% if message.tags == 'success' %}bg-green-100 text-green-700{% else %}bg-red-100 text-red-700{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-2xl font-bold text-gray-800">{{ schedule.name }}</h2>
+            <span class="text-sm text-gray-500">Created: {{ schedule.created_at|date:"M d, Y H:i" }}</span>
+        </div>
+
+        <!-- Production Plan -->
+        <h3 class="text-xl font-semibold mb-3 text-gray-700">Production Plan</h3>
+        <table id="defaultTable" class="stripe hover w-full mb-8">
+            <thead>
+                <tr>
+                    <th>Sequence</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in production_plan %}
+                <tr>
+                    <td>{{ item.sequence }}</td>
+                    <td>{{ item.product_name }}</td>
+                    <td>{{ item.quantity }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No entries in this schedule.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Material Requirements -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-semibold mb-3 text-gray-700">Material Requirements</h3>
+        {% if material_requirements %}
+        <table id="composition-table" class="stripe hover w-full">
+            <thead>
+                <tr>
+                    <th>Ingredient</th>
+                    <th>Total Quantity Required</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ingredient_name, total_qty in material_requirements %}
+                <tr>
+                    <td>{{ ingredient_name }}</td>
+                    <td>{{ total_qty }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-yellow-600">No composition data found for the products in this schedule. Please ensure
+            composition data has been uploaded.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

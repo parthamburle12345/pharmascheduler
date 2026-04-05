@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800">Login</h2>
+
+    {% if form.errors %}
+      <p class="text-red-500">Your username and password didn't match. Please try again.</p>
+    {% endif %}
+
+    {% if next %}
+      {% if user.is_authenticated %}
+        <p class="text-yellow-600">Your account doesn't have access to this page. To proceed, please login with an account that has access.</p>
+      {% else %}
+        <p class="text-yellow-600">Please login to see this page.</p>
+      {% endif %}
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" class="space-y-4">
+      {% csrf_token %}
+      
+      <!-- Username Field -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">{{ form.username.label_tag }}</label>
+        {{ form.username }}
+      </div>
+      
+      <!-- Password Field -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700">{{ form.password.label_tag }}</label>
+        {{ form.password }}
+      </div>
+      
+      <!-- Submit Button -->
+      <div>
+        <input type="submit" value="Login" class="w-full py-2 px-4 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none">
+      </div>
+      
+      <input type="hidden" name="next" value="{{ next }}">
+    </form>
+  </div>
+{% endblock %}
